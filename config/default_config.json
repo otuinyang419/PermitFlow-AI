@@ -1,0 +1,48 @@
+{
+  "_comment": "PermitFlow AI settings. Edit the label lists to match your own permit form, and the rules to match your local regulations. No code changes needed.",
+
+  "currency_symbols": ["NGN", "₦", "N", "$", "USD", "£", "GBP", "€", "EUR"],
+
+  "blank_markers": ["[BLANK", "N/A", "NIL", "NONE", "TBD", "-", "—", "__"],
+
+  "fields": {
+    "applicant_name":   ["Applicant Name", "Name of Applicant", "Applicant", "Owner Name", "Name of Owner"],
+    "tin":              ["Tax Identification Number (TIN)", "Tax Identification Number", "TIN", "Tax ID", "Tax Number"],
+    "phone":            ["Phone Number", "Phone", "Telephone", "Mobile Number", "Contact Number"],
+    "email":            ["Email Address", "Email", "E-mail"],
+    "site_address":     ["Proposed Site Address", "Site Address", "Project Address", "Property Address", "Location of Site"],
+    "town":             ["City/Town", "Town", "City", "LGA", "Local Government Area"],
+    "state":            ["State", "Province", "Region"],
+    "zone":             ["Zoning District", "Zone", "Land Use Zone", "Zoning"],
+    "structure_type":   ["Proposed Structure Type", "Structure Type", "Type of Building", "Building Type", "Type of Development"],
+    "floors":           ["Number of Floors", "Number of Storeys", "Storeys", "Floors"],
+    "valuation":        ["Estimated Project Valuation", "Project Valuation", "Estimated Cost", "Project Cost", "Valuation"],
+    "application_date": ["Date of Application", "Application Date", "Date Submitted", "Date"],
+    "signature":        ["Applicant Signature", "Signature of Applicant", "Signature", "Signed"]
+  },
+
+  "rules": {
+    "required_fields": ["applicant_name", "tin", "site_address", "structure_type", "valuation", "application_date", "signature"],
+
+    "valuation_review_threshold": 500000000,
+
+    "max_floors_by_zone": {
+      "Residential": 4,
+      "Commercial": 12,
+      "Mixed Use": 8,
+      "Industrial": 3
+    },
+
+    "allowed_structures_by_zone": {
+      "Residential": ["Residential", "Duplex", "Bungalow", "Block of Flats", "Terrace"],
+      "Commercial":  ["Commercial", "Office", "Shopping Complex", "Hotel", "Mixed Use"],
+      "Mixed Use":   ["Mixed Use", "Residential", "Commercial", "Block of Flats", "Office"],
+      "Industrial":  ["Industrial", "Warehouse", "Factory"]
+    },
+
+    "tin_pattern": "^[0-9]{8}-?[0-9]{4}$",
+
+    "flag_duplicate_tin": true,
+    "flag_duplicate_site_address": true
+  }
+}
